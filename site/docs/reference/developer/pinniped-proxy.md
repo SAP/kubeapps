@@ -57,7 +57,7 @@ cargo test
 
 ### Prerequisite: getting the node IP
 
-First of all, run `docker network inspect kind | jq '.[0].IPAM.Config[0].Gateway'` (adapt this line as you require, you only will need the Kind Gateway IP), get the IP and use the next one. For example, if you get `172.18.0.1` in your command, you will need `172.18.0.2`.
+First of all, run `docker network inspect kind | jq -r '.[0].IPAM.Config[] | .Gateway // empty | select(contains(":") | not)'` to get the Kind IPv4 gateway, then use the next IP. This filters out IPv6 gateways without depending on the order of the IPAM entries. For example, if you get `172.18.0.1` in your command, you will need `172.18.0.2`.
 
 Next, follow the steps in [/docs/reference/developer/using-makefiles.md](../developer/using-makefiles.md) to modify the proper yaml files by replacing with this value.
 
